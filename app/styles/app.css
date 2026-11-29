@@ -8,6 +8,19 @@
   --color-light: #fff;
 }
 
+/*
+* --------------------------------------------------
+* Global layout guard (2026-11-29): no element may ever push the
+* page wider than the screen. `clip` (not `hidden`) so the sticky
+* header keeps working; browsers without clip support ignore the
+* rule and the header min-width chain below still protects them.
+* --------------------------------------------------
+*/
+html,
+body {
+  overflow-x: clip;
+}
+
 img {
   border-radius: 4px;
 }
@@ -229,7 +242,7 @@ button.reset:hover:not(:has(> *)) {
   align-items: center;
   background: #fff;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
   height: var(--header-height);
   padding: 0 1rem;
   position: sticky;
@@ -276,7 +289,11 @@ button.reset:hover:not(:has(> *)) {
    necessary... a lot of dups of navis"): the slide-out menu is gone, so
    the header menu renders at every width. On small screens it scrolls
    horizontally instead (wra-commerce.css gives it overflow-x: auto
-   with the scrollbar hidden). */
+   with the scrollbar hidden). The scroll only engages because the
+   header grid's center track is minmax(0, auto) and the center
+   cluster + menu carry min-width: 0; without that chain the track
+   sizes to the full menu and the whole page scrolls sideways
+   (owner screenshots 2026-11-29, fixed same day). */
 .header-menu-desktop {
   display: flex;
   grid-gap: 1rem;
@@ -308,6 +325,7 @@ button.reset:hover:not(:has(> *)) {
 .header-center {
   align-items: center;
   display: flex;
+  min-width: 0;
   grid-gap: 1rem;
   justify-content: center;
   justify-self: center;
