@@ -10,9 +10,11 @@ export function ProductItem({
   product,
   loading,
 }: {
-  product:
-    | CollectionItemFragment
-    | ProductItemFragment;
+  product: (CollectionItemFragment | ProductItemFragment) & {
+    // Selected by the card fragments ahead of the generated types;
+    // codegen folds this into the fragment types on its next run.
+    description?: string | null;
+  };
   loading?: 'eager' | 'lazy';
 }) {
   const variantUrl = useVariantUrl(product.handle);
@@ -65,6 +67,13 @@ export function ProductItem({
       <small>
         <Money data={product.priceRange.minVariantPrice} />
       </small>
+      {product.description ? (
+        <p className="product-item-description">
+          {product.description.length > 120
+            ? `${product.description.slice(0, 117).trimEnd()}…`
+            : product.description}
+        </p>
+      ) : null}
     </Link>
   );
 }

@@ -82,6 +82,22 @@ export function HeaderMenu({
     <nav className={className} role="navigation">
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
+        // SHOP CLASSIC (2026-11-29): the classic storefront is a separate
+        // Shopify Online Store, not a Hydrogen route. Its menu URL
+        // resolves to this domain and pathname-strips to '/', so the
+        // link looped home. Render a real external anchor instead.
+        if (item.title === 'Shop Hydrogen' || item.title === 'Shop Classic') {
+          return (
+            <a
+              className="header-menu-item"
+              key={item.id}
+              onClick={close}
+              href="https://weriseabovee.myshopify.com"
+            >
+              Shop Classic
+            </a>
+          );
+        }
         const url =
           item.url.includes('myshopify.com') ||
           item.url.includes(publicStoreDomain) ||
