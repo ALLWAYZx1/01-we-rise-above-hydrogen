@@ -390,10 +390,16 @@ button.reset:hover:not(:has(> *)) {
   border-bottom: 1px solid rgba(212, 175, 55, 0.2);
   border-top: 1px solid rgba(212, 175, 55, 0.2);
   display: grid;
-  grid-gap: 0.6rem 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-gap: 0.9rem 2rem;
+  grid-template-columns: repeat(4, 1fr);
   margin-top: 1.5rem;
   padding: 1.25rem 0;
+}
+
+@media (max-width: 720px) {
+  .footer-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .footer-menu a {
@@ -401,7 +407,7 @@ button.reset:hover:not(:has(> *)) {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  min-width: fit-content;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
