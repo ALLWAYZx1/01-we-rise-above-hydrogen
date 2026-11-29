@@ -78,8 +78,10 @@ export function ProductTiles({tiles}: ProductTilesProps) {
               no overlay on top of it (2026-11-25, ALLWAYZ's order:
               "letters on the images" — captions live below now).
               The AWAITING ART hold only exists where there is no
-              photo to protect. */}
-          <div className="wra-hold relative min-h-[360px] flex-1 overflow-hidden md:min-h-[440px]">
+              photo to protect.
+              Portrait frame (aspect 3/4) per ALLWAYZ 2026-11-29:
+              apparel reads portrait, not landscape. */}
+          <div className="wra-hold relative aspect-[3/4] w-full overflow-hidden">
             {image ? (
               <Image
                 alt={image.altText || product.title}
