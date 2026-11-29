@@ -25,7 +25,9 @@ export async function loader(args: Route.LoaderArgs) {
  */
 async function loadCriticalData({context, request}: Route.LoaderArgs) {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 4,
+    // ALLWAYZ 2026-11-29: every collection on one page — at 4 per page
+    // most shelves looked missing from the index.
+    pageBy: 24,
   });
 
   const [{collections}] = await Promise.all([

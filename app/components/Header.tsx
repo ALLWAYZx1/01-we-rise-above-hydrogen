@@ -122,8 +122,9 @@ function HeaderCtas({
 }: Pick<HeaderProps, 'cart' | 'isLoggedIn'>) {
   return (
     <nav className="header-ctas" role="navigation">
-      <AccountLink isLoggedIn={isLoggedIn} />
+      {/* Icon order (ALLWAYZ 2026-11-29): search, sign in, cart. */}
       <SearchToggle />
+      <AccountLink isLoggedIn={isLoggedIn} />
       <CartToggle cart={cart} />
     </nav>
   );
