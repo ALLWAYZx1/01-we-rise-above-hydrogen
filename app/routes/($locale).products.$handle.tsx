@@ -296,6 +296,7 @@ const PRODUCT_RECOMMENDATIONS_QUERY = `#graphql
     id
     handle
     title
+    description
     featuredImage {
       id
       altText

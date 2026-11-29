@@ -24,17 +24,6 @@ export function PaginatedResourceSection<NodesType>({
 
         return (
           <div>
-            <div className="pagination-controls">
-              <PreviousLink>
-                {isLoading ? (
-                  'Loading...'
-                ) : (
-                  <span>
-                    <span aria-hidden="true">↑</span> Load previous
-                  </span>
-                )}
-              </PreviousLink>
-            </div>
             {resourcesClassName ? (
               <div
                 aria-label={ariaLabel}
@@ -46,7 +35,18 @@ export function PaginatedResourceSection<NodesType>({
             ) : (
               resourcesMarkup
             )}
+            {/* Pagination controls live below the grid (ALLWAYZ
+                2026-11-29): no Load previous above the products. */}
             <div className="pagination-controls">
+              <PreviousLink>
+                {isLoading ? (
+                  'Loading...'
+                ) : (
+                  <span>
+                    <span aria-hidden="true">↑</span> Load previous
+                  </span>
+                )}
+              </PreviousLink>
               <NextLink>
                 {isLoading ? (
                   'Loading...'
