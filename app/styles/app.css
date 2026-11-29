@@ -444,6 +444,19 @@ button.reset:hover:not(:has(> *)) {
   text-transform: uppercase;
 }
 
+.footer-official {
+  color: #d9d3c5;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  padding-top: 0.75rem;
+  text-align: center;
+}
+
+.footer-official strong {
+  color: #d4af37;
+}
+
 /*
 * --------------------------------------------------
 * components/Cart

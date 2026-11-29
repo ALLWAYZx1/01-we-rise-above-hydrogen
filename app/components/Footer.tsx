@@ -42,6 +42,9 @@ export function Footer({
                 <span>✦ Secure Shopify checkout</span>
                 <span>✦ RISE10 — 10% off your first order</span>
               </p>
+              <p className="footer-official">
+                Our only official store is <strong>weriseabove.life</strong>
+              </p>
             </div>
           </footer>
         )}
