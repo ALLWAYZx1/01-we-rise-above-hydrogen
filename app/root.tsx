@@ -38,6 +38,7 @@ import {getLocaleFromRequest} from '~/lib/i18n';
 import {routeTemplates} from '~/lib/route-templates';
 import {toRoutedRequest} from '~/lib/routed-request';
 import {getStoreDomain} from '~/lib/shop';
+import {ORGANIZATION_WEBSITE_JSON_LD, serializeJsonLd} from '~/lib/seo';
 import {
   createLegacyCart,
   createLegacyCustomerAccount,
@@ -168,17 +169,17 @@ export function links() {
 
 export function meta() {
   return [
-    {title: 'We Rise Above | No Final Form'},
+    {title: 'We Rise Above'},
     {
       name: 'description',
       content:
-        'We Rise Above — premium streetwear engineered for the ones still rising. No Final Form.',
+        'Independent streetwear from We Rise Above. No final form.',
     },
-    {property: 'og:title', content: 'We Rise Above | No Final Form'},
+    {property: 'og:title', content: 'We Rise Above'},
     {
       property: 'og:description',
       content:
-        'Premium streetwear engineered for the ones still rising. No Final Form.',
+        'Independent streetwear from We Rise Above. No final form.',
     },
     {property: 'og:type', content: 'website'},
     {name: 'twitter:card', content: 'summary_large_image'},
@@ -267,6 +268,10 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={wraCommerceStyles} />
         <Meta />
         <Links />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: serializeJsonLd(ORGANIZATION_WEBSITE_JSON_LD)}}
+        />
       </head>
       <body>
         {/* Phase 4 analytics: GA + Meta vendor tags (IDs resolved by the

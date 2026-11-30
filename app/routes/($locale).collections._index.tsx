@@ -9,6 +9,15 @@ import type {
   CollectionConnection,
 } from '@shopify/hydrogen/storefront-api-types';
 
+export const meta: Route.MetaFunction = () => [
+  {title: 'Collections | We Rise Above'},
+  {
+    name: 'description',
+    content: 'Browse the We Rise Above collection lineup.',
+  },
+  {rel: 'canonical', href: '/collections'},
+];
+
 export async function loader(args: Route.LoaderArgs) {
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);

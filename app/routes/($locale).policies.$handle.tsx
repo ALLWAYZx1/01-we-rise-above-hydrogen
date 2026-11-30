@@ -10,7 +10,16 @@ type SelectedPolicies = keyof Pick<
 >;
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
-  return [{title: `Hydrogen | ${data?.policy.title ?? ''}`}];
+  const policy = data?.policy;
+  if (!policy) return [{title: 'We Rise Above'}];
+  return [
+    {title: `${policy.title} | We Rise Above`},
+    {
+      name: 'description',
+      content: `Read the We Rise Above ${policy.title.toLowerCase()}.`,
+    },
+    {rel: 'canonical', href: `/policies/${policy.handle}`},
+  ];
 };
 
 export async function loader({params, context}: Route.LoaderArgs) {

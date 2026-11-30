@@ -11,14 +11,15 @@ import {ProductForm} from '~/components/ProductForm';
 import {ProductItem} from '~/components/ProductItem';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {legacyContext} from '~/lib/context';
+import {serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
   const product = data?.product;
   return [
-    {title: product?.seo?.title ?? product?.title ?? 'We Rise Above'},
+    {title: product?.seo?.title ?? (product ? `${product.title} | We Rise Above` : 'We Rise Above')},
     {
       name: 'description',
-      content: product?.seo?.description ?? '',
+      content: product?.seo?.description ?? product?.description ?? '',
     },
     {
       rel: 'canonical',
@@ -117,8 +118,36 @@ export default function Product() {
 
   const {title, descriptionHtml} = product;
 
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description || undefined,
+    sku: selectedVariant?.sku || undefined,
+    image: selectedVariant?.image?.url || undefined,
+    brand: {
+      '@type': 'Brand',
+      name: 'We Rise Above',
+    },
+    offers: selectedVariant?.price
+      ? {
+          '@type': 'Offer',
+          url: `${WRA_SITE_URL}/products/${product.handle}`,
+          price: selectedVariant.price.amount,
+          priceCurrency: selectedVariant.price.currencyCode,
+          availability: selectedVariant.availableForSale
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+        }
+      : undefined,
+  };
+
   return (
     <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{__html: serializeJsonLd(productJsonLd)}}
+    />
     <div className="product cosmic-product">
       <div className="wra-product-starfield" aria-hidden="true" />
       <div className="product-stage">
