@@ -5,7 +5,16 @@ import {legacyContext} from '~/lib/context';
 import type {Page} from '@shopify/hydrogen/storefront-api-types';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
-  return [{title: `Hydrogen | ${data?.page.title ?? ''}`}];
+  const page = data?.page;
+  if (!page) return [{title: 'We Rise Above'}];
+  return [
+    {title: page.seo?.title ?? `${page.title} | We Rise Above`},
+    {
+      name: 'description',
+      content: page.seo?.description ?? `Information about ${page.title} from We Rise Above.`,
+    },
+    {rel: 'canonical', href: `/pages/${page.handle}`},
+  ];
 };
 
 export async function loader(args: Route.LoaderArgs) {

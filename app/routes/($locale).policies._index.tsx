@@ -4,6 +4,15 @@ import type {PoliciesQuery} from 'storefrontapi.generated';
 import type {ShopPolicy} from '@shopify/hydrogen/storefront-api-types';
 import {legacyContext} from '~/lib/context';
 
+export const meta: Route.MetaFunction = () => [
+  {title: 'Store Policies | We Rise Above'},
+  {
+    name: 'description',
+    content: 'Read the store policies for We Rise Above.',
+  },
+  {rel: 'canonical', href: '/policies'},
+];
+
 export async function loader({context}: Route.LoaderArgs) {
   const data: PoliciesQuery = await legacyContext(context).storefront.query(POLICIES_QUERY);
 

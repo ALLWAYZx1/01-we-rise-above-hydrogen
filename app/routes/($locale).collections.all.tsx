@@ -9,7 +9,14 @@ import {legacyContext} from '~/lib/context';
 import type {PageInfo, ProductConnection} from '@shopify/hydrogen/storefront-api-types';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Products`}];
+  return [
+    {title: 'Shop All | We Rise Above'},
+    {
+      name: 'description',
+      content: 'Browse apparel and accessories from We Rise Above.',
+    },
+    {rel: 'canonical', href: '/collections/all'},
+  ];
 };
 
 export async function loader(args: Route.LoaderArgs) {
