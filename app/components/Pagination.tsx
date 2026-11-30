@@ -154,7 +154,7 @@ export function Pagination<NodesType>({
   const fetchPage = (direction: 'next' | 'previous', url: string) => {
     if (fetcher.state !== 'idle') return;
     pendingFetch.current = {direction, key: accumulated.key};
-    fetcher.load(url);
+    void fetcher.load(url);
   };
 
   const NextLink: React.ComponentType<PaginationLinkProps> = ({
@@ -178,7 +178,7 @@ export function Pagination<NodesType>({
         {linkChildren}
       </Link>
     ) : (
-      <span {...props} onClick={onClick}>
+      <span {...props}>
         {linkChildren}
       </span>
     );
@@ -204,7 +204,7 @@ export function Pagination<NodesType>({
         {linkChildren}
       </Link>
     ) : (
-      <span {...props} onClick={onClick}>
+      <span {...props}>
         {linkChildren}
       </span>
     );
