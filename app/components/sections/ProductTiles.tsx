@@ -118,7 +118,7 @@ export function ProductTiles({tiles}: ProductTilesProps) {
               background, ivory on panel: readable at a glance. */}
           <div className="grid gap-1 p-5">
             {product.category ? (
-              <span className="text-[11px] font-semibold tracking-[0.18em] text-[var(--wra-gold)] uppercase">
+              <span className="wra-tile-category text-[11px] font-semibold tracking-[0.18em] text-[var(--wra-gold)] uppercase">
                 {product.category}
               </span>
             ) : null}
@@ -134,3 +134,4 @@ export function ProductTiles({tiles}: ProductTilesProps) {
     </section>
   );
 }
+
