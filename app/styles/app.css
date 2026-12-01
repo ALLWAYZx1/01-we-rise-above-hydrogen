@@ -580,6 +580,35 @@ button.reset:hover:not(:has(> *)) {
 .pagination-controls {
   display: flex;
   justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 0 0.5rem;
+}
+
+/*
+* The controls are bare links with no color of their own, so on the
+* storefront's dark ground they inherited near-black text and read as
+* dead (ALLWAYZ 2026-12-01: "load button still not working" — the
+* button worked, it was invisible). Give them an explicit light,
+* button-shaped treatment using the theme's own light variable.
+*/
+.pagination-controls a {
+  color: var(--color-light);
+  border: 1px solid var(--color-light);
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.pagination-controls a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pagination-controls a[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 /*
