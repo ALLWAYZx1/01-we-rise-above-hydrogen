@@ -371,6 +371,43 @@ aside button {
   }
 }
 
+/* Mobile header layout (2026-12-01): the single-row grid cannot hold
+   logo + full menu + icon cluster on a phone. .header-center is
+   justify-self: center (app.css), which sizes it to the menu's full
+   max-content width, so the center track's minmax(0, auto) never
+   shrinks it, the menu's overflow-x: auto never engages, and the
+   cluster spills symmetrically over the logo and the CTAs (owner
+   screenshots 2026-12-01). Still ONE NAV, no drawer (2026-11-27
+   ruling): below 48em the bar wraps to two rows — logo and icons on
+   top, the menu on its own full-width row where its horizontal
+   scroll finally has a real width to scroll in. Desktop untouched. */
+@media (max-width: 48em) {
+  .header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'logo ctas'
+      'menu menu';
+    height: auto;
+    row-gap: 0.35rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .header > a {
+    grid-area: logo;
+  }
+
+  .header-center {
+    grid-area: menu;
+    justify-self: stretch;
+    justify-content: flex-start;
+  }
+
+  .header-ctas {
+    grid-area: ctas;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .product-item,
   .collection-item,
@@ -994,3 +1031,4 @@ aside button {
     scroll-behavior: auto !important;
   }
 }
+

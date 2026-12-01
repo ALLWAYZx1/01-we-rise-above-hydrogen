@@ -224,6 +224,17 @@ body {
 }
 .cosmic-home [data-section="featured-products"] .wra-hold,
 .cosmic-home [data-section="product-tiles"] > a { background-color: rgba(12,8,29,.92); }
+/* Tile caption text (2026-12-01): the tile Link's ivory comes from a
+   Tailwind text utility, which Tailwind v4 emits into the utilities
+   cascade layer — reset.css's unlayered `a { color: #000 }` beats every
+   layered rule, so the caption rendered black on the dark panel (the
+   pagination-controls disease, PR #205, on a different element). The
+   sibling .product-item cards already carry an explicit unlayered
+   color in this sheet; the tiles get the same treatment, plus their
+   gold category label (its --wra-gold utility token is only defined
+   by wra-reskin.css, which the homepage route does not import). */
+.cosmic-home [data-section="product-tiles"] > a { color: var(--cosmic-ivory); }
+.cosmic-home [data-section="product-tiles"] .wra-tile-category { color: var(--cosmic-gold); }
 .cosmic-home [data-section="featured-products"] h3,
 .cosmic-home [data-section="featured-products"] p,
 .cosmic-home .product-item small { color: var(--cosmic-gold); text-shadow: 0 0 10px rgba(216,182,106,.22); }
@@ -856,4 +867,5 @@ body {
     animation: none !important;
   }
 }
+
 
