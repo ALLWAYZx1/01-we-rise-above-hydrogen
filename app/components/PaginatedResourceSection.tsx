@@ -17,7 +17,7 @@ export function PaginatedResourceSection<NodesType>({
 }) {
   return (
     <Pagination connection={connection}>
-      {({nodes, isLoading, PreviousLink, NextLink}) => {
+      {({nodes, isLoading, hasNextPage, hasPreviousPage, PreviousLink, NextLink}) => {
         const resourcesMarkup = nodes.map((node, index) =>
           children({node, index}),
         );
@@ -36,27 +36,38 @@ export function PaginatedResourceSection<NodesType>({
               resourcesMarkup
             )}
             {/* Pagination controls live below the grid (ALLWAYZ
-                2026-11-29): no Load previous above the products. */}
-            <div className="pagination-controls">
-              <PreviousLink>
-                {isLoading ? (
-                  'Loading...'
-                ) : (
-                  <span>
-                    <span aria-hidden="true">↑</span> Load previous
-                  </span>
+                2026-11-29): no Load previous above the products.
+                Only controls that lead somewhere render (2026-12-01):
+                Pagination's fallback for a missing page is an inert
+                span that still shows the label, which reads as a
+                broken button — on a first page "Load previous" sat
+                in the footer in front of a live "Load more". */}
+            {(hasPreviousPage || hasNextPage) && (
+              <div className="pagination-controls">
+                {hasPreviousPage && (
+                  <PreviousLink>
+                    {isLoading ? (
+                      'Loading...'
+                    ) : (
+                      <span>
+                        <span aria-hidden="true">↑</span> Load previous
+                      </span>
+                    )}
+                  </PreviousLink>
                 )}
-              </PreviousLink>
-              <NextLink>
-                {isLoading ? (
-                  'Loading...'
-                ) : (
-                  <span>
-                    Load more <span aria-hidden="true">↓</span>
-                  </span>
+                {hasNextPage && (
+                  <NextLink>
+                    {isLoading ? (
+                      'Loading...'
+                    ) : (
+                      <span>
+                        Load more <span aria-hidden="true">↓</span>
+                      </span>
+                    )}
+                  </NextLink>
                 )}
-              </NextLink>
-            </div>
+              </div>
+            )}
           </div>
         );
       }}
