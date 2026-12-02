@@ -39,7 +39,7 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
  *     reads).
  *   • Analytics / useAnalytics — RETIRED in Phase 4: the real
  *     implementation (event bus, view trackers, GA G-F7SLHQZBWV +
- *     Meta pixel 2793791147688986 vendor forwarding) lives in
+ *     Meta pixel 28717677704496706 vendor forwarding) lives in
  *     ~/lib/analytics.
  *   • useOptimisticCart — identity: the server cart is the source of
  *     truth in Phase 1; optimistic merging returns with Phase 2's

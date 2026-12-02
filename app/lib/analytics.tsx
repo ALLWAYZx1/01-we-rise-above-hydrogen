@@ -39,7 +39,8 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
  */
 
 export const DEFAULT_GA_MEASUREMENT_ID = 'G-F7SLHQZBWV';
-export const DEFAULT_META_PIXEL_ID = '2793791147688986';
+// Events Manager dataset "We Rise Above" (verified 2026-12-02).
+export const DEFAULT_META_PIXEL_ID = '28717677704496706';
 
 type AnalyticsSubscriber = (data: unknown) => void;
 
@@ -309,12 +310,16 @@ export function AnalyticsScripts({
           />
         </>
       ) : null}
+      {/* Base script only inits the pixel. PageView is published by
+          PageViewTracker (initial mount + every route change) and
+          forwarded to fbq from there — tracking PageView here too
+          double-fired the initial page view. */}
       {pixel ? (
         <>
           <script
             nonce={nonce}
             dangerouslySetInnerHTML={{
-              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '${pixel}');fbq('track', 'PageView');`,
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '${pixel}');`,
             }}
           />
           <noscript>
