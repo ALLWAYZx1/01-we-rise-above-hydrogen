@@ -50,6 +50,11 @@ export default async function handleRequest(
         'https://region1.google-analytics.com',
         'https://www.facebook.com',
         'https://connect.facebook.net',
+        // Meta Conversions API gateway hosts. The browser was observed
+        // posting events to these on 2026-12-01 and the CSP blocked both
+        // (connect-src), so gateway-routed events never left the page.
+        'https://mpc2-prod-29-is5qn1632q-uc.a.run.app',
+        'https://01-a08c039bf534f3994cafce6dc91b4.ecs.us-west-2.on.aws',
       ],
     },
   });
