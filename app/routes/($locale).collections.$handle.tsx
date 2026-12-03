@@ -7,24 +7,39 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
 import type {ProductItemFragment} from 'storefrontapi.generated';
 import {legacyContext} from '~/lib/context';
+import {serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
 import type {Collection, PageInfo} from '@shopify/hydrogen/storefront-api-types';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
   const collection = data?.collection;
+  const title =
+    collection?.seo?.title ??
+    `We Rise Above | ${collection?.title ?? ''} Collection`;
+  const description =
+    collection?.seo?.description ?? collection?.description ?? '';
+  const url = `${WRA_SITE_URL}/collections/${collection?.handle ?? ''}`;
+  const image = collection?.image?.url;
+  // SEO Phase 2 (2026-12-03): absolute canonical + per-collection Open
+  // Graph / Twitter cards (previously root defaults on every shelf).
   return [
-    {
-      title:
-        collection?.seo?.title ??
-        `We Rise Above | ${collection?.title ?? ''} Collection`,
-    },
+    {title},
     {
       name: 'description',
-      content: collection?.seo?.description ?? collection?.description ?? '',
+      content: description,
     },
     {
       rel: 'canonical',
-      href: `/collections/${collection?.handle ?? ''}`,
+      href: url,
     },
+    {property: 'og:type', content: 'website'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:url', content: url},
+    ...(image ? [{property: 'og:image', content: image}] : []),
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    ...(image ? [{name: 'twitter:image', content: image}] : []),
   ];
 };
 
@@ -86,8 +101,56 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 export default function Collection() {
   const {collection} = useLoaderData<typeof loader>();
 
+  // SEO Phase 2 (2026-12-03): BreadcrumbList + ItemList JSON-LD —
+  // neither existed on collection pages (or anywhere on the site).
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${WRA_SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Collections',
+        item: `${WRA_SITE_URL}/collections`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: collection.title,
+        item: `${WRA_SITE_URL}/collections/${collection.handle}`,
+      },
+    ],
+  };
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: collection.title,
+    itemListElement: (collection.products?.nodes ?? []).map(
+      (product, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: product.title,
+        url: `${WRA_SITE_URL}/products/${product.handle}`,
+      }),
+    ),
+  };
+
   return (
     <div className="collection">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: serializeJsonLd(itemListJsonLd)}}
+      />
       <header className="shelf-mast">
         <p className="shelf-kicker">We Rise Above</p>
         <h1>{collection.title}</h1>
@@ -179,6 +242,9 @@ const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      image {
+        url
+      }
       seo {
         title
         description
@@ -202,3 +268,4 @@ const COLLECTION_QUERY = `#graphql
     }
   }
 ` as const;
+

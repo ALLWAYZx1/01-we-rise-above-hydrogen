@@ -35,9 +35,11 @@ const OG_IMAGE =
   'https://cdn.shopify.com/s/files/1/1002/6896/6179/files/zordon-key-art-clean.jpg?v=1794047529&width=1200';
 
 export const meta: Route.MetaFunction = () => {
-  const title = 'We Rise Above | No Final Form';
+  // SEO Phase 2 (2026-12-03, ALLWAYZ's order): category + cosmic terms
+  // enter the homepage title/meta; brand lines stay in the body copy.
+  const title = 'We Rise Above | Premium Luxury Streetwear & Cosmic Apparel';
   const description =
-    'Streetwear armor for the ones still rising. Faith. Discipline. Hard work. No final form.';
+    'Discover We Rise Above, where premium streetwear meets cosmic energy. Explore elevated apparel, statement pieces, and a culture built around rising beyond limits.';
   return [
     {title},
     {name: 'description', content: description},
@@ -241,7 +243,7 @@ export default function Homepage() {
         heading="The universe steps"
         steps={[
           {number: '01', title: 'PRESSURE', copy: 'The weight builds. Everyone feels it. Most fold under it.'},
-          {number: '02', title: 'ASCENSION', copy: 'PREZZURE takes it. RIZE turns it. The Simulation Hoodie carries the story out of the dark.'},
+          {number: '02', title: 'ASCENSION', copy: 'The weight turns into lift. The story comes out of the dark and into the open.'},
           {number: '03', title: 'THE RISE', copy: "We Rise Above. No final form. The universe doesn't cap — it compounds."},
         ]}
       />
@@ -265,7 +267,7 @@ export default function Homepage() {
       </section>
 
       <FeaturedProducts
-        eyebrow="RIZE PIECES"
+        eyebrow="THE RISE"
         heading="Featured products"
         products={data.featured}
         collectionCta={{label: 'Shop all', href: '/collections/all'}}
@@ -369,4 +371,5 @@ const HOMEPAGE_PRODUCTS_QUERY = `#graphql
     }
   }
 ` as const;
+
 
