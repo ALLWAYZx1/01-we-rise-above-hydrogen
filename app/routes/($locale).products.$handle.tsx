@@ -15,16 +15,35 @@ import {serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
   const product = data?.product;
+  const title =
+    product?.seo?.title ??
+    (product ? `${product.title} | We Rise Above` : 'We Rise Above');
+  const description =
+    product?.seo?.description ?? product?.description ?? '';
+  const url = `${WRA_SITE_URL}/products/${product?.handle ?? ''}`;
+  const image = product?.selectedOrFirstAvailableVariant?.image?.url;
+  // SEO Phase 2 (2026-12-03): absolute canonical + per-product Open
+  // Graph / Twitter cards. Previously product pages fell back to the
+  // root defaults (no product name, no product image on shares).
   return [
-    {title: product?.seo?.title ?? (product ? `${product.title} | We Rise Above` : 'We Rise Above')},
+    {title},
     {
       name: 'description',
-      content: product?.seo?.description ?? product?.description ?? '',
+      content: description,
     },
     {
       rel: 'canonical',
-      href: `/products/${product?.handle ?? ''}`,
+      href: url,
     },
+    {property: 'og:type', content: 'product'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:url', content: url},
+    ...(image ? [{property: 'og:image', content: image}] : []),
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    ...(image ? [{name: 'twitter:image', content: image}] : []),
   ];
 };
 
@@ -142,11 +161,42 @@ export default function Product() {
       : undefined,
   };
 
+  // SEO Phase 2 (2026-12-03): BreadcrumbList — Home / Collections /
+  // this product. No BreadcrumbList existed anywhere on the site.
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${WRA_SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Collections',
+        item: `${WRA_SITE_URL}/collections`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.title,
+        item: `${WRA_SITE_URL}/products/${product.handle}`,
+      },
+    ],
+  };
+
   return (
     <>
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{__html: serializeJsonLd(productJsonLd)}}
+    />
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}}
     />
     <div className="product cosmic-product">
       <div className="wra-product-starfield" aria-hidden="true" />
@@ -366,3 +416,4 @@ const PRODUCT_RECOMMENDATIONS_QUERY = `#graphql
     }
   }
 ` as const;
+
