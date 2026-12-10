@@ -4,6 +4,7 @@ import {Image} from '~/lib/legacy-components';
 import {getPaginationVariables} from '~/lib/pagination';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {legacyContext} from '~/lib/context';
+import collectionFallbackArt from '~/assets/campaign-sunrise-art.webp';
 import type {
   Collection,
   CollectionConnection,
@@ -108,13 +109,26 @@ function CollectionItem({
       to={`/collections/${collection.handle}`}
       prefetch="intent"
     >
-      {collection?.image && (
+      {collection?.image ? (
         <Image
           alt={collection.image.altText || collection.title}
           aspectRatio="1/1"
           data={collection.image}
           loading={index < 3 ? 'eager' : undefined}
           sizes="(min-width: 75em) 33vw, (min-width: 45em) 50vw, 100vw"
+        />
+      ) : (
+        // ALLWAYZ 2026-12-09: the "Home page" collection (handle
+        // `home-page`) carries no image in Shopify, so its card
+        // rendered as an empty tile while every other shelf showed
+        // art. Fall back to the brand sunrise art — the same asset
+        // the homepage statement section uses — so the card reads
+        // like the rest of the grid.
+        <img
+          alt={collection.title}
+          src={collectionFallbackArt}
+          loading={index < 3 ? 'eager' : 'lazy'}
+          style={{aspectRatio: '1/1', objectFit: 'cover', width: '100%'}}
         />
       )}
       <h5>{collection.title}</h5>

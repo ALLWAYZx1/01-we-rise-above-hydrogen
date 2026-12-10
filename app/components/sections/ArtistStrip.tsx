@@ -16,6 +16,13 @@
  * Styled on the reskin tokens (void black, gold hairlines, ivory)
  * instead of the old inline styles, so the strip sits inside the
  * Forward/reskin homepage rather than looking pasted on.
+ *
+ * 2026-12-09 (ALLWAYZ's order): the Next Music Star block is
+ * replaced by the Unstoppable Project contest block — ALLWAYZ's
+ * profile is https://unstoppable-project.org/2026/tony-668a,
+ * public voting opens Dec 14, 2026 at 10:00 AM PST, the prize is
+ * a Rolling Stone story + $20,000, and his entry names
+ * Building Dreams. Same slot, same styling, new contest.
  */
 
 const STREAMING_LINKS = [
@@ -54,17 +61,19 @@ export function ArtistStrip() {
         </div>
         <div className="flex min-w-[200px] flex-1 flex-col gap-1">
           <span className="text-sm font-bold tracking-[0.04em] uppercase">
-            Next Music Star — Round 2
+            Unstoppable Project
           </span>
           <span className="text-sm text-[var(--wra-ivory-70)]">
-            Advanced out of Round 1 — top 5 move on.{' '}
+            ALLWAYZ is in the running — a Rolling Stone story and $20,000
+            on the line, and his entry names Building Dreams. Voting opens
+            Dec 14, 2026.{' '}
             <a
               className="font-bold text-[var(--wra-gold)] no-underline"
-              href="https://thenextmusicstar.com/2026/allwayz"
+              href="https://unstoppable-project.org/2026/tony-668a"
               target="_blank"
               rel="noreferrer"
             >
-              Vote for ALLWAYZ →
+              View the profile →
             </a>
           </span>
         </div>
