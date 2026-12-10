@@ -43,7 +43,10 @@ export function Footer({
                 <span>✦ RISE10 — 10% off your first order</span>
               </p>
               <p className="footer-official">
-                Our only official store is <strong>weriseabove.life</strong>
+                Our only official store is{' '}
+                <a href="https://weriseabove.life">
+                  <strong>weriseabove.life</strong>
+                </a>
               </p>
             </div>
           </footer>
