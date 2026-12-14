@@ -33,17 +33,13 @@ export const i18n = defineShopifyI18n({
   defaultLocale: {country: 'US', language: 'EN'},
 });
 
-// Real store iff a private Storefront API token is available and the store isn't
-// a mock.shop host; otherwise the tokenless mock.shop demo. MOCK_SHOP=1 forces
-// mock (used by the gate + as the zero-config default).
+// Mock mode is opt-in only. Missing production credentials must fail closed
+// through getPrivateStorefrontToken rather than silently serving demo products. 
+// Set MOCK_SHOP=1 deliberately for local/demo work.
 export function shouldUseMockShop(
   env: Pick<Env, 'MOCK_SHOP' | 'PRIVATE_STOREFRONT_API_TOKEN' | 'PUBLIC_STORE_DOMAIN'>,
 ): boolean {
-  return (
-    env.MOCK_SHOP === '1' ||
-    !env.PRIVATE_STOREFRONT_API_TOKEN ||
-    isMockShopDomain(env.PUBLIC_STORE_DOMAIN)
-  );
+  return env.MOCK_SHOP === '1';
 }
 
 // mock.shop is a catalog of stores, not one store. The default store at mock.shop
