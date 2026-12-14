@@ -105,6 +105,23 @@ export function ProductForm({
         );
       })}
       <AddToCartButton
+        analytics={
+          selectedVariant
+            ? {
+                products: [
+                  {
+                    id: selectedVariant.product?.id ?? '',
+                    title: selectedVariant.product?.title ?? '',
+                    price: selectedVariant.price?.amount ?? '0',
+                    currency: selectedVariant.price?.currencyCode ?? 'USD',
+                    variantId: selectedVariant.id,
+                    variantTitle: selectedVariant.title ?? '',
+                    quantity: 1,
+                  },
+                ],
+              }
+            : undefined
+        }
         disabled={!selectedVariant || !selectedVariant.availableForSale}
         onClick={() => {
           open('cart');

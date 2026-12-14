@@ -39,8 +39,13 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
  */
 
 export const DEFAULT_GA_MEASUREMENT_ID = 'G-F7SLHQZBWV';
-// Events Manager dataset "We Rise Above" (verified 2026-12-02).
-export const DEFAULT_META_PIXEL_ID = '28717677704496706';
+// Commerce Manager catalog pixel "Shopify: weriseabovee ... (RIGHT ONE)"
+// — the dataset the 922-product catalog is matched against (verified
+// 2026-12-14). The previous default (28717677704496706) split Hydrogen
+// events into a different dataset, so Commerce Manager reported
+// ViewContent/AddToCart/Purchase missing. PUBLIC_META_PIXEL_ID env
+// override must also be this ID (or unset) in Oxygen.
+export const DEFAULT_META_PIXEL_ID = '1408958051082890';
 
 type AnalyticsSubscriber = (data: unknown) => void;
 
@@ -84,6 +89,7 @@ const META_EVENT_NAMES: Record<string, string> = {
   product_viewed: 'ViewContent',
   search_viewed: 'Search',
   product_added_to_cart: 'AddToCart',
+  checkout_started: 'InitiateCheckout',
 };
 
 /** GA parameters must be primitives; nested payloads stay on the bus. */
@@ -106,6 +112,63 @@ function primitiveParams(
   return params;
 }
 
+
+/** Numeric tail of a Shopify GID (gid://shopify/ProductVariant/123 -> 123). */
+function gidTail(id: unknown): string {
+  return typeof id === 'string' ? (id.split('/').pop() ?? '') : '';
+}
+
+/**
+ * Meta catalog parameters. The Shopify-synced catalog keys items as
+ * shopify_US_<productId>_<variantId>; events must carry those exact
+ * content_ids or Commerce Manager cannot match them (the old code sent
+ * only primitive params, dropping the nested products[] payload, so
+ * ViewContent arrived with no content_ids/value at all).
+ */
+function metaParams(
+  data: Record<string, unknown> | undefined,
+): Record<string, unknown> {
+  const params: Record<string, unknown> = {...primitiveParams(data)};
+  const products = Array.isArray(data?.products) ? data.products : [];
+  const contents: Array<{id: string; quantity: number; item_price: number}> =
+    [];
+  let value = 0;
+  let numItems = 0;
+  for (const raw of products) {
+    if (!raw || typeof raw !== 'object') continue;
+    const item = raw as Record<string, unknown>;
+    const productId = gidTail(item.id ?? item.productId);
+    const variantId = gidTail(item.variantId);
+    const contentId =
+      productId && variantId
+        ? `shopify_US_${productId}_${variantId}`
+        : variantId || productId;
+    if (!contentId) continue;
+    const quantity =
+      typeof item.quantity === 'number' && item.quantity > 0
+        ? item.quantity
+        : 1;
+    const price = Number(item.price ?? 0) || 0;
+    contents.push({id: contentId, quantity, item_price: price});
+    value += price * quantity;
+    numItems += quantity;
+    if (typeof item.title === 'string' && !params.content_name) {
+      params.content_name = item.title;
+    }
+    if (typeof item.currency === 'string') params.currency = item.currency;
+  }
+  if (contents.length) {
+    params.content_ids = contents.map((c) => c.id);
+    params.contents = contents;
+    params.content_type = 'product';
+    params.num_items = numItems;
+    params.value = Math.round(value * 100) / 100;
+    if (!params.currency) params.currency = 'USD';
+  }
+  delete params.products;
+  return params;
+}
+
 function forwardToVendors(
   eventName: string,
   data: Record<string, unknown> | undefined,
@@ -117,7 +180,7 @@ function forwardToVendors(
   }
   const metaName = META_EVENT_NAMES[eventName];
   if (metaName && typeof window.fbq === 'function') {
-    window.fbq('track', metaName, primitiveParams(data));
+    window.fbq('track', metaName, metaParams(data));
   }
 }
 
