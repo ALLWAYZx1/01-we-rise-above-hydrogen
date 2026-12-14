@@ -34,7 +34,7 @@ export const i18n = defineShopifyI18n({
 });
 
 // Mock mode is opt-in only. Missing production credentials must fail closed
-// through getPrivateStorefrontToken rather than silently serving demo products. 
+// through getPrivateStorefrontToken rather than silently serving demo products.
 // Set MOCK_SHOP=1 deliberately for local/demo work.
 export function shouldUseMockShop(
   env: Pick<Env, 'MOCK_SHOP' | 'PRIVATE_STOREFRONT_API_TOKEN' | 'PUBLIC_STORE_DOMAIN'>,
