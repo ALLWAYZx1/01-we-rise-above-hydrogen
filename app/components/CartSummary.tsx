@@ -3,6 +3,7 @@ import type {CartLayout} from '~/components/CartMain';
 import {CartForm, Money, type OptimisticCart} from '~/lib/legacy-components';
 import {useEffect, useId, useRef} from 'react';
 import {useFetcher} from 'react-router';
+import {useAnalytics} from '~/lib/analytics';
 
 type CartSummaryProps = {
   cart: OptimisticCart<CartApiQueryFragment | null>;
@@ -41,17 +42,48 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
         giftCardHeadingId={giftCardHeadingId}
         giftCardInputId={giftCardInputId}
       />
-      <CartCheckoutActions checkoutUrl={cart?.checkoutUrl} />
+      <CartCheckoutActions cart={cart} checkoutUrl={cart?.checkoutUrl} />
     </div>
   );
 }
 
-function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
+function CartCheckoutActions({
+  cart,
+  checkoutUrl,
+}: {
+  cart?: OptimisticCart<CartApiQueryFragment | null>;
+  checkoutUrl?: string;
+}) {
+  const {publish} = useAnalytics();
   if (!checkoutUrl) return null;
 
   return (
     <div>
-      <a href={checkoutUrl} target="_self">
+      <a
+        href={checkoutUrl}
+        target="_self"
+        onClick={() => {
+          // Meta InitiateCheckout with catalog content_ids from cart lines.
+          // Purchase itself fires on Shopify-hosted checkout via the
+          // Facebook channel pixel (same dataset after alignment).
+          publish('checkout_started', {
+            products: (cart?.lines?.nodes ?? []).map((line) => ({
+              id:
+                line.merchandise && 'product' in line.merchandise
+                  ? line.merchandise.product.id
+                  : '',
+              title:
+                line.merchandise && 'product' in line.merchandise
+                  ? line.merchandise.product.title
+                  : '',
+              price: line.cost?.amountPerQuantity?.amount ?? '0',
+              currency: line.cost?.amountPerQuantity?.currencyCode ?? 'USD',
+              variantId: line.merchandise?.id ?? '',
+              quantity: line.quantity ?? 1,
+            })),
+          });
+        }}
+      >
         <p>Continue to Checkout &rarr;</p>
       </a>
       <br />
