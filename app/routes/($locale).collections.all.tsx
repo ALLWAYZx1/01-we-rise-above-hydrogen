@@ -1,3 +1,4 @@
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).collections.all';
 import {useLoaderData} from 'react-router';
 import {Image, Money} from '~/lib/legacy-components';
@@ -15,7 +16,7 @@ export const meta: Route.MetaFunction = () => {
       name: 'description',
       content: 'Browse apparel and accessories from We Rise Above.',
     },
-    {rel: 'canonical', href: '/collections/all'},
+    canonicalLink('/collections/all'),
   ];
 };
 

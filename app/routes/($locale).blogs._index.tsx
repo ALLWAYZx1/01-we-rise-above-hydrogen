@@ -1,4 +1,5 @@
 import {Link, useLoaderData} from 'react-router';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).blogs._index';
 import {getPaginationVariables} from '~/lib/pagination';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -8,7 +9,7 @@ import {legacyContext} from '~/lib/context';
 type BlogNode = BlogsQuery['blogs']['nodes'][0];
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Blogs`}];
+  return [{title: 'Blogs | We Rise Above'}, canonicalLink('/blogs')];
 };
 
 export async function loader(args: Route.LoaderArgs) {
