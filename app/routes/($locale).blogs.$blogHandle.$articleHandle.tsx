@@ -1,4 +1,5 @@
 import {useLoaderData} from 'react-router';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).blogs.$blogHandle.$articleHandle';
 import {Image} from '~/lib/legacy-components';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -6,7 +7,12 @@ import {legacyContext} from '~/lib/context';
 import type {Blog} from '@shopify/hydrogen/storefront-api-types';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
-  return [{title: `Hydrogen | ${data?.article.title ?? ''} article`}];
+  return [
+    {title: `${data?.article.title ?? 'Article'} | We Rise Above`},
+    canonicalLink(
+      `/blogs/${data?.blog.handle ?? ''}/${data?.article.handle ?? ''}`,
+    ),
+  ];
 };
 
 export async function loader(args: Route.LoaderArgs) {

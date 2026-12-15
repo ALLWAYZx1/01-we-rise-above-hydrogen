@@ -1,4 +1,5 @@
 import {Link, useLoaderData} from 'react-router';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).policies.$handle';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
 import {legacyContext} from '~/lib/context';
@@ -18,7 +19,7 @@ export const meta: Route.MetaFunction = ({loaderData: data}) => {
       name: 'description',
       content: `Read the We Rise Above ${policy.title.toLowerCase()}.`,
     },
-    {rel: 'canonical', href: `/policies/${policy.handle}`},
+    canonicalLink(`/policies/${policy.handle}`),
   ];
 };
 

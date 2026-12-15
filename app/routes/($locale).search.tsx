@@ -16,7 +16,10 @@ import type {
 } from 'storefrontapi.generated';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Search`}];
+  return [
+    {title: 'Search | We Rise Above'},
+    {name: 'robots', content: 'noindex, follow'},
+  ];
 };
 
 export async function loader({request, context}: Route.LoaderArgs) {

@@ -1,4 +1,5 @@
 import {useLoaderData, Link} from 'react-router';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).collections._index';
 import {Image} from '~/lib/legacy-components';
 import {getPaginationVariables} from '~/lib/pagination';
@@ -16,7 +17,7 @@ export const meta: Route.MetaFunction = () => [
     name: 'description',
     content: 'Browse the We Rise Above collection lineup.',
   },
-  {rel: 'canonical', href: '/collections'},
+  canonicalLink('/collections'),
 ];
 
 export async function loader(args: Route.LoaderArgs) {

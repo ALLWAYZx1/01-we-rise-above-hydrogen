@@ -1,5 +1,20 @@
 export const WRA_SITE_URL = 'https://weriseabove.life';
 
+/**
+ * Canonical link descriptor for React Router `meta` exports.
+ * A bare `{rel: 'canonical', href}` renders as an invalid
+ * <meta rel="canonical"> that crawlers ignore — `tagName: 'link'`
+ * is what makes it a real <link rel="canonical">. Always absolute,
+ * always on the production domain, query string stripped by callers
+ * passing a clean path.
+ */
+export function canonicalLink(path: string) {
+  const clean = path.startsWith('http')
+    ? path
+    : `${WRA_SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  return {tagName: 'link', rel: 'canonical', href: clean} as const;
+}
+
 export function serializeJsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }

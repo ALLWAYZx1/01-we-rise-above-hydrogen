@@ -7,7 +7,7 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
 import type {ProductItemFragment} from 'storefrontapi.generated';
 import {legacyContext} from '~/lib/context';
-import {serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
+import {canonicalLink, serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
 import type {Collection, PageInfo} from '@shopify/hydrogen/storefront-api-types';
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
@@ -27,10 +27,7 @@ export const meta: Route.MetaFunction = ({loaderData: data}) => {
       name: 'description',
       content: description,
     },
-    {
-      rel: 'canonical',
-      href: url,
-    },
+    canonicalLink(url),
     {property: 'og:type', content: 'website'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},

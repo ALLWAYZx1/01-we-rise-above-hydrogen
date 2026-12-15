@@ -1,4 +1,5 @@
 import {useLoaderData} from 'react-router';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale).pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {legacyContext} from '~/lib/context';
@@ -13,7 +14,7 @@ export const meta: Route.MetaFunction = ({loaderData: data}) => {
       name: 'description',
       content: page.seo?.description ?? `Information about ${page.title} from We Rise Above.`,
     },
-    {rel: 'canonical', href: `/pages/${page.handle}`},
+    canonicalLink(`/pages/${page.handle}`),
   ];
 };
 

@@ -11,7 +11,18 @@ import {ProductForm} from '~/components/ProductForm';
 import {ProductItem} from '~/components/ProductItem';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {legacyContext} from '~/lib/context';
-import {serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
+import {canonicalLink, serializeJsonLd, WRA_SITE_URL} from '~/lib/seo';
+
+// Renamed product handles (verified against live sitemap 2026-12-15):
+// old URLs indexed/linked externally 404ed. 301 to current handle.
+const LEGACY_PRODUCT_REDIRECTS: Record<string, string> = {
+  'angels-demons-miraculous-ladybug-hoodie':
+    'angels-and-demons-hoodie-unisex-gothic-streetwear',
+  'rise-light-overcome-evil-allwayz-unisex-hoodie':
+    'rise-light-purpose-hoodie-motivational-streetwear',
+  'contained-oversized-hoodie':
+    'contained-oversized-hoodie-with-relaxed-streetwear-fit',
+};
 
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
   const product = data?.product;
@@ -31,10 +42,7 @@ export const meta: Route.MetaFunction = ({loaderData: data}) => {
       name: 'description',
       content: description,
     },
-    {
-      rel: 'canonical',
-      href: url,
-    },
+    canonicalLink(url),
     {property: 'og:type', content: 'product'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -83,6 +91,11 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
 
   if (!handle) {
     throw new Error('Expected product handle to be defined');
+  }
+
+  const legacyTarget = LEGACY_PRODUCT_REDIRECTS[handle];
+  if (legacyTarget) {
+    throw redirect(`/products/${legacyTarget}`, 301);
   }
 
   const [{product}] = await Promise.all([

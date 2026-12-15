@@ -1,5 +1,6 @@
 import {Link, useLoaderData} from 'react-router';
 import {Image, Money} from '~/lib/legacy-components';
+import {canonicalLink} from '~/lib/seo';
 import type {Route} from './+types/($locale)._index';
 import type {
   HomepageCollectionsQuery,
@@ -42,6 +43,7 @@ export const meta: Route.MetaFunction = () => {
     'Discover We Rise Above, where premium streetwear meets cosmic energy. Explore elevated apparel, statement pieces, and a culture built around rising beyond limits.';
   return [
     {title},
+    canonicalLink('/'),
     {name: 'description', content: description},
     {property: 'og:type', content: 'website'},
     {property: 'og:title', content: title},

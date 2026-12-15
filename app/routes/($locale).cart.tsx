@@ -6,7 +6,10 @@ import {storefrontClientContext} from '~/lib/storefront';
 import {CartMain} from '~/components/CartMain';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Cart`}];
+  return [
+    {title: 'Cart | We Rise Above'},
+    {name: 'robots', content: 'noindex, nofollow'},
+  ];
 };
 
 // Phase 3: the classic cart action — the CartForm dispatch over
