@@ -38,9 +38,9 @@ const OG_IMAGE =
 export const meta: Route.MetaFunction = () => {
   // SEO Phase 2 (2026-12-03, ALLWAYZ's order): category + cosmic terms
   // enter the homepage title/meta; brand lines stay in the body copy.
-  const title = 'We Rise Above | Premium Luxury Streetwear & Cosmic Apparel';
+  const title = 'We Rise Above — Grand Opening | Exclusive Drop';
   const description =
-    'Discover We Rise Above, where premium streetwear meets cosmic energy. Explore elevated apparel, statement pieces, and a culture built around rising beyond limits.';
+    'The We Rise Above grand opening is live at weriseabove.life. Exclusive first access to the drop. Pressure builds. We rise. No final form.';
   return [
     {title},
     canonicalLink('/'),
@@ -169,16 +169,83 @@ export default function Homepage() {
     <div className="home cosmic-home">
       {data.isShopLinked ? null : <MockShopNotice />}
 
+      {/* GRAND OPENING announcement — ALLWAYZ 2026-12-16: more people
+          tuning in, announce it on the store itself. No fake countdown,
+          no invented scarcity or sales. */}
+      <section
+        data-section="grand-opening-bar"
+        aria-label="Grand opening announcement"
+        className="border-b border-[var(--wra-gold-line)] bg-[var(--wra-void)] px-4 py-3 text-center text-[var(--wra-ivory)]"
+      >
+        <p className="m-0 text-xs font-bold tracking-[0.28em] uppercase md:text-sm">
+          ✦ Grand Opening — doors open at weriseabove.life ✦{' '}
+          <Link className="underline underline-offset-4" prefetch="intent" to="/collections/all">
+            Shop the exclusive drop
+          </Link>{' '}
+          ·{' '}
+          <a
+            className="underline underline-offset-4"
+            href="https://unstoppable-project.org/2026/tony-668a"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Vote Unstoppable — free daily
+          </a>
+        </p>
+      </section>
+
       {/* Compact hero — identity preserved, less dead space */}
       <EditorialHero
         heading="We Rise Above"
         lines={['WE', 'RISE', 'ABOVE']}
-        kicker="Pressure builds. We rise."
-        subline="No final form."
-        cta={{label: 'SHOP THE DROP', href: '/collections/all'}}
+        kicker="Grand opening. Pressure builds. We rise."
+        subline="Exclusive first access. No final form."
+        cta={{label: 'SHOP THE EXCLUSIVE DROP', href: '/collections/all'}}
       />
 
       <MarqueeBand />
+
+      {/* Exclusive / first-access framing — real facts only: printed to
+          order, RISE10 first-order code, secure Shopify checkout. */}
+      <section
+        data-section="grand-opening-exclusive"
+        className="bg-[var(--wra-void)] px-4 py-10 text-[var(--wra-ivory)] md:px-8 md:py-14"
+      >
+        <div className="mx-auto grid max-w-[1400px] items-center gap-6 md:grid-cols-2 md:gap-12">
+          <div>
+            <p className="campaign-kicker">Grand opening · First access</p>
+            <h2 className="wra-display">You tuned in early. This is the exclusive.</h2>
+            <p className="campaign-line">
+              Pressure builds. We rise. No final form. Every piece is
+              printed to order — when you wear it, you were here at the
+              opening.
+            </p>
+          </div>
+          <div>
+            <p className="campaign-line">
+              First order: <strong>RISE10</strong> — 10% off. Secure
+              Shopify checkout, ships from the USA.
+            </p>
+            <p className="campaign-line">
+              And run the vote up while you&apos;re here — free, daily,
+              takes seconds.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link className="wra-cta" prefetch="intent" to="/collections/all">
+                Shop the exclusive drop
+              </Link>
+              <a
+                className="wra-cta"
+                href="https://unstoppable-project.org/2026/tony-668a"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Vote Unstoppable
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {data.campaign?.featuredImage ? (
         <section data-section="campaign-piece" className="px-4 py-8 md:px-8 md:py-12">
@@ -218,7 +285,7 @@ export default function Homepage() {
       {/* Dense New Drops grid — product-forward, real catalog only */}
       <section data-section="new-drops" className="px-4 py-8 md:px-8 md:py-10">
         <div className="mx-auto max-w-[1400px]">
-          <h2 className="wra-display mb-4 text-2xl font-bold uppercase tracking-tight md:text-3xl">New Drops</h2>
+          <h2 className="wra-display mb-4 text-2xl font-bold uppercase tracking-tight md:text-3xl">The Exclusive Drop</h2>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {data.newDrops.map((product) => (
               <ProductItem key={product.id} product={product} />
