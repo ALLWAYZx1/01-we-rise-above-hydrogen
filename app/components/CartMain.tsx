@@ -49,7 +49,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
 
   return (
     <section
-      className={`${className} cosmic-cart-main`}
+      className={`${className} cosmic-cart-main cart-main--${layout}`}
       aria-label={layout === 'page' ? 'Cart page' : 'Cart drawer'}
     >
       <div className="wra-cart-starfield" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
         <p id="cart-lines" className="sr-only">
           Line items
         </p>
-        <div>
+        <div className="cart-lines-wrap">
           <ul aria-labelledby="cart-lines">
             {(cart?.lines?.nodes ?? []).map((line) => {
               // we do not render non-parent lines at the root of the cart

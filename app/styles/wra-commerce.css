@@ -1032,3 +1032,84 @@ aside button {
   }
 }
 
+
+
+/*
+ * Cart drawer layout (ALLWAYZ 2026-12-16: "checkout drawer is
+ * annoying. covering the product in cart").
+ * Root cause: .cart-summary-aside was position:absolute; bottom:0,
+ * which anchored it to .cosmic-cart-main (position:relative, only as
+ * tall as its content) instead of the drawer — with one item it sat
+ * on top of the line item, gift-card field over the product. The
+ * header (z-index 30, cosmic.css) also painted over the overlay
+ * (z-index 10, app.css), covering the drawer's top.
+ * Fix: drawer is a flex column; line items scroll in their own
+ * region; the summary is in normal flow, pinned by flex at the
+ * bottom, fully opaque. Nothing overlaps the product.
+ */
+.overlay {
+  z-index: 60;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+aside header {
+  flex: none;
+}
+aside main:has(> .cart-main--aside) {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+}
+aside main > .cart-main--aside {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cart-main--aside.with-discount {
+  max-height: none;
+}
+.cart-main--aside .cart-details {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cart-main--aside .cart-lines-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cart-main--aside .cart-summary-aside {
+  position: static;
+  flex: none;
+  width: auto;
+  margin-top: 0.75rem;
+  background: linear-gradient(145deg, #170f30, #080616);
+}
+/* Discount / gift-card rows: input shrinks, Apply never overlaps. */
+.cart-main--aside .cart-summary-aside section form > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.cart-main--aside .cart-summary-aside input {
+  flex: 1;
+  min-width: 0;
+}
+.cart-main--aside .cart-summary-aside button {
+  flex: none;
+}
