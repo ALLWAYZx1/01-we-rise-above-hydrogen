@@ -1084,6 +1084,31 @@ button.reset:hover:not(:has(> *)) {
   }
 }
 
+/* Product page hover back view (ALLWAYZ, 2026-12-16): same crossfade
+   as the cards, on the main stage image. */
+.product-image {
+  position: relative;
+}
+
+.product-image-back {
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 350ms ease;
+}
+
+.product-image:hover .product-image-back,
+.product-image:focus-visible .product-image-back {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-image-back {
+    transition: none;
+  }
+}
+
 /* "You may also like" rail on the product page — the product →
    product path, so shoppers never have to back out to a collection
    to keep moving (2026-11-25). */
