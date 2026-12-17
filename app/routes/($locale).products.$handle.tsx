@@ -150,6 +150,35 @@ export default function Product() {
 
   const {title, descriptionHtml} = product;
 
+  // Hover back view (ALLWAYZ, 2026-12-16): the product page showed only
+  // the selected variant image with no way to see the back. Mirror the
+  // card logic in ProductItem: compare by URL, never id, prefer a
+  // back-named image; among candidates prefer the filename most similar
+  // to the selected variant image so the back matches the chosen color.
+  const mediaImages = (
+    (product as {media?: {nodes?: Array<{__typename: string; image?: {id: string; altText?: string | null; url: string; width?: number | null; height?: number | null} | null}>}}).media?.nodes ?? []
+  ).flatMap((node) =>
+    node.__typename === 'MediaImage' && node.image ? [node.image] : [],
+  );
+  const distinctImages = mediaImages.filter(
+    (media) => media.url !== selectedVariant?.image?.url,
+  );
+  const backCandidates = distinctImages.filter((media) =>
+    /back/i.test(`${media.url} ${media.altText ?? ''}`),
+  );
+  const fileTokens = (url: string) =>
+    new Set(
+      (url.split('/').pop() ?? '')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((token) => token && token !== 'back' && token !== 'front'),
+    );
+  const selectedTokens = fileTokens(selectedVariant?.image?.url ?? '');
+  const similarity = (url: string) =>
+    [...fileTokens(url)].filter((token) => selectedTokens.has(token)).length;
+  const backImage = [...(backCandidates.length ? backCandidates : distinctImages)]
+    .sort((a, b) => similarity(b.url) - similarity(a.url))[0];
+
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -214,7 +243,7 @@ export default function Product() {
     <div className="product cosmic-product">
       <div className="wra-product-starfield" aria-hidden="true" />
       <div className="product-stage">
-        <ProductImage image={selectedVariant?.image} />
+        <ProductImage image={selectedVariant?.image} backImage={backImage} />
       </div>
       <div className="product-main">
         <p className="shelf-kicker">We Rise Above</p>
@@ -357,6 +386,20 @@ const PRODUCT_FRAGMENT = `#graphql
     seo {
       description
       title
+    }
+    media(first: 10) {
+      nodes {
+        __typename
+        ... on MediaImage {
+          image {
+            id
+            altText
+            url
+            width
+            height
+          }
+        }
+      }
     }
   }
   ${PRODUCT_VARIANT_FRAGMENT}
