@@ -1090,6 +1090,16 @@ button.reset:hover:not(:has(> *)) {
   position: relative;
 }
 
+.product-image {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  display: block;
+  padding: 0;
+  text-align: inherit;
+}
+
 .product-image-back {
   height: 100%;
   inset: 0;
@@ -1099,7 +1109,8 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .product-image:hover .product-image-back,
-.product-image:focus-visible .product-image-back {
+.product-image:focus-visible .product-image-back,
+.product-image.is-back .product-image-back {
   opacity: 1;
 }
 
