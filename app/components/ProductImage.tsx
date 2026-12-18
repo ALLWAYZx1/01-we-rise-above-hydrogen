@@ -1,4 +1,5 @@
 import type {ProductVariant} from '@shopify/hydrogen/storefront-api-types';
+import {useState} from 'react';
 import {Image} from '~/lib/legacy-components';
 
 export function ProductImage({
@@ -14,15 +15,14 @@ export function ProductImage({
     height?: number | null;
   };
 }) {
+  const [showBack, setShowBack] = useState(false);
+
   if (!image) {
     return <div className="product-image" />;
   }
-  return (
-    <div
-      className="product-image"
-      tabIndex={backImage ? 0 : undefined}
-      aria-label={backImage ? 'Product image, hover or focus to see the back' : undefined}
-    >
+
+  const images = (
+    <>
       <Image
         alt={image.altText || 'Product Image'}
         aspectRatio="1/1"
@@ -42,6 +42,22 @@ export function ProductImage({
           sizes="(min-width: 45em) 50vw, 100vw"
         />
       )}
-    </div>
+    </>
+  );
+
+  if (!backImage) {
+    return <div className="product-image">{images}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      className={`product-image${showBack ? ' is-back' : ''}`}
+      aria-label={showBack ? 'Show product front image' : 'Show product back image'}
+      aria-pressed={showBack}
+      onClick={() => setShowBack((current) => !current)}
+    >
+      {images}
+    </button>
   );
 }
