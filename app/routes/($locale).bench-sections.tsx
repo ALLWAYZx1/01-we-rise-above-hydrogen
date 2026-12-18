@@ -37,7 +37,11 @@ import {legacyContext} from '~/lib/context';
 // (all 36 pre-existing typecheck errors are that scaffold quirk). Typing
 // the loader against RouterContextProvider keeps this file clean.
 export const meta = () => {
-  return [{title: 'Bench | Forward Sections'}];
+  // Bench-only page: keep it out of search indexes (2026-12-17).
+  return [
+    {title: 'Bench | Forward Sections'},
+    {name: 'robots', content: 'noindex, nofollow'},
+  ];
 };
 
 export async function loader({
@@ -253,7 +257,7 @@ export default function BenchSections() {
           {
             number: '02',
             title: 'ASCENSION',
-            copy: 'PREZZURE takes it. RIZE turns it. The Simulation Hoodie carries the story out of the dark.',
+            copy: 'Pressure takes it. The rise turns it. The Simulation Hoodie carries the story out of the dark.',
           },
           {
             number: '03',
@@ -266,7 +270,7 @@ export default function BenchSections() {
       {/* Spec §4 — AWAITING ART hold frames: real titles, real prices,
           no catalog photos, no add-to-cart. */}
       <FeaturedProducts
-        eyebrow="RIZE PIECES"
+        eyebrow="RISE PIECES"
         heading="Featured products"
         products={featured}
         collectionCta={{label: 'Shop all', href: '/collections/all'}}
