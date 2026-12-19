@@ -1113,3 +1113,38 @@ aside main > .cart-main--aside {
 .cart-main--aside .cart-summary-aside button {
   flex: none;
 }
+
+/* Fix-on-find 2026-12-18: header overlap. The 1fr/auto/1fr grid let
+   the 8-item menu claim its full max-content width and squeeze both
+   side tracks, truncating the logo ("we rise abo") and pushing
+   SHOP CLASSIC under the search icon. Logo and icon cluster now size
+   to content; the menu gets the flexible middle track and scrolls
+   inside it instead of spilling over its neighbors. */
+.header {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.header > a {
+  flex: none;
+}
+.header-logo {
+  width: 8.35rem;
+  max-width: 38vw;
+}
+.header-center {
+  justify-self: stretch;
+  min-width: 0;
+}
+.header-menu-desktop {
+  justify-content: center;
+  min-width: 0;
+}
+@media (max-width: 75em) {
+  .header {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .header-menu-desktop {
+    grid-gap: 0.75rem;
+    justify-content: flex-start;
+  }
+}

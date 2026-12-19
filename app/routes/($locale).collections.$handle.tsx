@@ -65,6 +65,21 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     throw redirect('/collections');
   }
 
+  // Fix-on-find 2026-12-18: campaign copy/external links have pointed
+  // at drop handles that were never created in Shopify (404 on the
+  // main CTA path). The live shelf is /collections/all (verified 200;
+  // the-exclusive-drop/exclusive-drop/grand-opening verified 404).
+  // Redirect the dead aliases permanently so no bookmark, share, or
+  // stale link can land on "Collection not found" again.
+  const DEAD_DROP_ALIASES = new Set([
+    'the-exclusive-drop',
+    'exclusive-drop',
+    'grand-opening',
+  ]);
+  if (DEAD_DROP_ALIASES.has(handle)) {
+    throw redirect('/collections/all', 301);
+  }
+
   const [{collection}] = await Promise.all([
     storefront.query<{collection: (Omit<Collection, 'products'> & {products: {nodes: ProductItemFragment[]; pageInfo: PageInfo}}) | null}>(COLLECTION_QUERY, {
       variables: {handle, ...paginationVariables},

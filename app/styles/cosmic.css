@@ -12,6 +12,17 @@
   --cosmic-glass: rgba(15, 10, 34, 0.76);
   --cosmic-edge: rgba(167, 139, 250, 0.24);
   --cosmic-gold-edge: rgba(216, 182, 106, 0.55);
+  /* Fix-on-find 2026-12-18: homepage sections use --wra-* tokens
+     (text-[var(--wra-ivory)] etc.) but no loaded sheet defined them,
+     so those colors were invalid and fell back to reset.css black on
+     dark sections. Alias them to the cosmic palette here, the sheet
+     root.tsx actually loads. */
+  --wra-void: #05030e;
+  --wra-panel: #120824;
+  --wra-ivory: #f7f0e8;
+  --wra-ivory-70: rgba(247, 240, 232, 0.7);
+  --wra-gold: #d8b66a;
+  --wra-gold-line: rgba(216, 182, 106, 0.55);
 }
 
 html { color-scheme: dark; scrollbar-color: #b88a48 #090515; scrollbar-width: thin; }
@@ -869,3 +880,27 @@ body {
 }
 
 
+
+/* Fix-on-find 2026-12-18: black-on-black links. reset.css carries an
+   unlayered `a { color: #000 }` that beats Tailwind's layered text
+   utilities, so plain links inside dark homepage sections rendered
+   invisible. Explicit unlayered overrides for every dark section. */
+.cosmic-home [data-section="grand-opening-bar"] a,
+.cosmic-home [data-section="grand-opening-exclusive"] a,
+.cosmic-home [data-section="category-band"] a,
+.cosmic-home [data-section="new-drops"] a {
+  color: var(--cosmic-champagne);
+}
+.cosmic-home [data-section="grand-opening-exclusive"] a.wra-cta {
+  display: inline-block;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid rgba(242, 223, 181, 0.82);
+  border-radius: 999px;
+  color: #21172a;
+  background: linear-gradient(115deg, #f2dfb5, #d8b66a 65%, #f6e5bd);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+}

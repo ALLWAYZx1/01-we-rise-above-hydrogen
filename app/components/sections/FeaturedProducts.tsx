@@ -92,6 +92,12 @@ export function FeaturedProducts({
                   }`}
                   data-hold-frame={product.handle}
                 >
+                  <Link
+                    className="block text-inherit no-underline"
+                    prefetch="intent"
+                    to={`/products/${product.handle}`}
+                    aria-label={product.title}
+                  >
                   <div className="wra-hold flex aspect-[3/4] items-center justify-center bg-[var(--wra-panel)]">
                     {product.featuredImage ? (
                       <Image
@@ -118,6 +124,7 @@ export function FeaturedProducts({
                       <Money data={product.priceRange.minVariantPrice} />
                     </p>
                   </div>
+                  </Link>
                 </article>
               ))}
             </div>
