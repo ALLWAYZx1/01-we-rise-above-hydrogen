@@ -119,11 +119,13 @@ function gidTail(id: unknown): string {
 }
 
 /**
- * Meta catalog parameters. The Shopify-synced catalog keys items as
- * shopify_US_<productId>_<variantId>; events must carry those exact
- * content_ids or Commerce Manager cannot match them (the old code sent
- * only primitive params, dropping the nested products[] payload, so
- * ViewContent arrived with no content_ids/value at all).
+ * Meta catalog parameters. Commerce Manager review 2026-12-18: this
+ * catalog (2660682024368952) keys items by bare numeric variant ID
+ * (retailer_id e.g. 55850973561123), NOT shopify_US_<product>_<variant>.
+ * Sending the shopify_US_ form produced the unmatched content_ids /
+ * 66.7% match rate. Events must carry the numeric variant ID exactly;
+ * a product ID alone is item_group_id and does not match at
+ * content_type 'product', so items without a variant are skipped.
  */
 function metaParams(
   data: Record<string, unknown> | undefined,
@@ -137,12 +139,8 @@ function metaParams(
   for (const raw of products) {
     if (!raw || typeof raw !== 'object') continue;
     const item = raw as Record<string, unknown>;
-    const productId = gidTail(item.id ?? item.productId);
     const variantId = gidTail(item.variantId);
-    const contentId =
-      productId && variantId
-        ? `shopify_US_${productId}_${variantId}`
-        : variantId || productId;
+    const contentId = variantId;
     if (!contentId) continue;
     const quantity =
       typeof item.quantity === 'number' && item.quantity > 0
