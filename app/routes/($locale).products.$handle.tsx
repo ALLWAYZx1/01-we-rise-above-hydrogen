@@ -24,6 +24,31 @@ const LEGACY_PRODUCT_REDIRECTS: Record<string, string> = {
     'contained-oversized-hoodie-with-relaxed-streetwear-fit',
 };
 
+type ProductMediaImage = {
+  id: string;
+  altText: string | null | undefined;
+  url: string;
+  width: number | null | undefined;
+  height: number | null | undefined;
+};
+
+function isMediaImageNode(
+  node: unknown,
+): node is {__typename: 'MediaImage'; image: ProductMediaImage | null} {
+  if (typeof node !== 'object' || node === null) return false;
+  if (!('__typename' in node) || node.__typename !== 'MediaImage') return false;
+  if (!('image' in node)) return false;
+  if (node.image === null) return true;
+  if (typeof node.image !== 'object' || node.image === null) return false;
+
+  return (
+    'id' in node.image &&
+    typeof node.image.id === 'string' &&
+    'url' in node.image &&
+    typeof node.image.url === 'string'
+  );
+}
+
 export const meta: Route.MetaFunction = ({loaderData: data}) => {
   const product = data?.product;
   const title =
@@ -155,10 +180,8 @@ export default function Product() {
   // card logic in ProductItem: compare by URL, never id, prefer a
   // back-named image; among candidates prefer the filename most similar
   // to the selected variant image so the back matches the chosen color.
-  const mediaImages = (
-    (product as {media?: {nodes?: Array<{__typename: string; image?: {id: string; altText?: string | null; url: string; width?: number | null; height?: number | null} | null}>}}).media?.nodes ?? []
-  ).flatMap((node) =>
-    node.__typename === 'MediaImage' && node.image ? [node.image] : [],
+  const mediaImages = (product.media?.nodes ?? []).flatMap((node) =>
+    isMediaImageNode(node) && node.image ? [node.image] : [],
   );
   const distinctImages = mediaImages.filter(
     (media) => media.url !== selectedVariant?.image?.url,
