@@ -256,7 +256,7 @@ export default function Homepage() {
               to={`/products/${data.campaign.handle}`}
             >
               <Image
-                alt={data.campaign.featuredImage.altText || data.campaign.title}
+                alt={data.campaign.featuredImage.altText || ''}
                 aspectRatio="4/5"
                 data={data.campaign.featuredImage}
                 sizes="(min-width: 768px) 40vw, 100vw"
@@ -327,7 +327,16 @@ export default function Homepage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {data.collections.map((col) => (
               <a key={col.id} href={`/collections/${col.handle}`} className="block overflow-hidden rounded border border-[var(--cosmic-edge)]">
-                {col.image && <img src={col.image.url} alt={col.title} className="aspect-square w-full object-cover" />}
+                {col.image && (
+                  <Image
+                    data={col.image}
+                    alt=""
+                    aspectRatio="1/1"
+                    className="aspect-square w-full object-cover"
+                    loading="lazy"
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                  />
+                )}
                 <p className="p-2 text-center text-sm font-semibold uppercase">{col.title}</p>
               </a>
             ))}

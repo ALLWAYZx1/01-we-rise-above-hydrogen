@@ -63,8 +63,9 @@ export function CategoryBand({tiles}: {tiles: CategoryTile[]}) {
               {tile.image ? (
                 <Image
                   data={tile.image}
-                  alt={tile.image.altText || tile.title}
+                  alt=""
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  loading="lazy"
                   sizes="(min-width: 820px) 25vw, 50vw"
                 />
               ) : (

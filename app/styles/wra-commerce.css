@@ -147,6 +147,7 @@
     0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
+.product-item h3,
 .product-item h4,
 .collection-item h5 {
   margin: 0.15rem 0 0;

@@ -76,10 +76,14 @@ export function EditorialHero({
         {/* ALLWAYZ brand art (2026-11-20): golden nebula mandala
             backdrop, styled in cosmic.css; the CSS voltage layers
             blend over it at reduced strength. */}
-        <div
+        <img
           className="wra-hero-art"
+          src={heroNebulaArt}
+          alt=""
           aria-hidden="true"
-          style={{backgroundImage: `url(${heroNebulaArt})`}}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
         <div className="wra-starfield" aria-hidden="true" />
         <div className="wra-nebula-layer" aria-hidden="true" />

@@ -44,7 +44,7 @@ export function ProductItem({
       {image && (
         <span className="product-item-media">
           <Image
-            alt={image.altText || product.title}
+            alt={image.altText || ''}
             aspectRatio="4/5"
             className="product-item-image"
             data={image}
@@ -63,7 +63,7 @@ export function ProductItem({
           )}
         </span>
       )}
-      <h4>{product.title}</h4>
+      <h3>{product.title}</h3>
       <small>
         <Money data={product.priceRange.minVariantPrice} />
       </small>

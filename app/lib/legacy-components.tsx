@@ -126,9 +126,11 @@ export function Image({
   const ratio =
     aspectRatio ??
     (data?.width && data?.height ? `${data.width} / ${data.height}` : undefined);
+  const fallbackWidth = Math.min(768, data?.width ?? 768);
   return (
     <img
-      src={url}
+      src={`${url}${separator}width=${fallbackWidth}`}
+      decoding="async"
       srcSet={srcSet}
       sizes={sizes}
       width={width ?? data?.width ?? undefined}
