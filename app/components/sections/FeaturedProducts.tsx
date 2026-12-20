@@ -101,7 +101,7 @@ export function FeaturedProducts({
                   <div className="wra-hold flex aspect-[3/4] items-center justify-center bg-[var(--wra-panel)]">
                     {product.featuredImage ? (
                       <Image
-                        alt={product.featuredImage.altText || product.title}
+                        alt={product.featuredImage.altText || ''}
                         aspectRatio="3/4"
                         className="h-full w-full object-cover"
                         data={product.featuredImage}

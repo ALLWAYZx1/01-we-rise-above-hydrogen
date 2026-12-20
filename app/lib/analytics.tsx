@@ -38,7 +38,10 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
  * ─────────────────────────────────────────────────────────────────────────
  */
 
-export const DEFAULT_GA_MEASUREMENT_ID = 'G-F7SLHQZBWV';
+// PageSpeed 2026-12-20: gtag.js for G-F7SLHQZBWV returned 404 and
+// shipped a dead script on every page. Default off; set
+// PUBLIC_GA_MEASUREMENT_ID in Oxygen to re-enable with a live ID.
+export const DEFAULT_GA_MEASUREMENT_ID = '';
 // Commerce Manager catalog pixel "Shopify: weriseabovee ... (RIGHT ONE)"
 // — the dataset the 922-product catalog is matched against (verified
 // 2026-12-14). The previous default (28717677704496706) split Hydrogen

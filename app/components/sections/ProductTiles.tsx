@@ -84,7 +84,7 @@ export function ProductTiles({tiles}: ProductTilesProps) {
           <div className="wra-hold relative aspect-[3/4] w-full overflow-hidden">
             {image ? (
               <Image
-                alt={image.altText || product.title}
+                alt={image.altText || ''}
                 className="absolute inset-0 h-full w-full object-cover"
                 data={image}
                 sizes="(min-width: 768px) 33vw, 100vw"
