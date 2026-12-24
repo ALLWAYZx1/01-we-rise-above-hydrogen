@@ -44,7 +44,7 @@ export function Footer({
               </p>
               <p className="footer-official">
                 Our only official store is{' '}
-                <a href="https://weriseabove.life">
+                <a href="https://www.weriseabove.life">
                   <strong>weriseabove.life</strong>
                 </a>
               </p>
