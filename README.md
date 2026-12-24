@@ -1,45 +1,60 @@
-# Hydrogen template: Skeleton
+# We Rise Above
 
-Hydrogen is Shopify’s stack for headless commerce. Hydrogen is designed to dovetail with [React Router](https://reactrouter.com/), the modern multi-strategy router for React. This template contains a **minimal setup** of components, queries and tooling to get started with Hydrogen.
+We Rise Above is an independent streetwear storefront built with Shopify Hydrogen and React Router.
 
-[Check out Hydrogen docs](https://shopify.dev/custom-storefronts/hydrogen)
-[Get familiar with React Router](https://reactrouter.com/start/framework/routing)
+- Production storefront: https://weriseabove.life
+- Shopify store domain: `weriseabovee.myshopify.com`
+- Repository: canonical Hydrogen storefront for We Rise Above
 
-## What's included
+## Runtime
 
-- React Router
-- Hydrogen
-- Oxygen
-- Vite
-- Shopify CLI
-- ESLint
-- Prettier
-- GraphQL generator
-- TypeScript and JavaScript flavors
-- Minimal setup of components and routes
-
-## Getting started
-
-**Requirements:**
-
-- Node.js version 22.x or 24.x
-
-```bash
-npm create @shopify/hydrogen@latest
-```
-
-## Building for production
-
-```bash
-npm run build
-```
+- Shopify Hydrogen: `^2026.10.3`
+- React / React DOM: `^19.3.1`
+- React Router: `8.5.5`
+- React Router DOM: `7.18.8`
+- Vite: `^8.4.1`
+- Node.js: `^22 || ^24`
 
 ## Local development
 
-```bash
+Requirements: Node.js 22 or 24.
+
+```sh
+npm ci
+cp .env.example .env
 npm run dev
 ```
 
-## Setup for using Customer Account API (`/account` section)
+## Validation
 
-Follow step 1 and 2 of <https://shopify.dev/docs/custom-storefronts/building-with-the-customer-account-api/hydrogen#step-1-set-up-a-public-domain-for-local-development>
+```sh
+npm run build
+npm run lint
+npm run typecheck
+```
+
+## Store connection
+
+The real Shopify Storefront client uses these environment bindings:
+
+- `PRIVATE_STOREFRONT_API_TOKEN` — server-only private Storefront API token. Never expose it to browser code or commit its value.
+- `PUBLIC_STORE_DOMAIN` — the Shopify `myshopify.com` domain.
+- `PUBLIC_STOREFRONT_ID` — optional Storefront ID for Shopify analytics.
+- `PUBLIC_CHECKOUT_DOMAIN` — checkout domain used by the Content Security Policy.
+- `SESSION_SECRET` — signed session cookie secret.
+- `SHOP_ID` and `PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID` — Customer Account API configuration.
+
+`MOCK_SHOP=1` explicitly selects mock.shop for local/demo work. Oxygen production does not silently fall back to mock products when the real Storefront credentials are missing.
+
+Optional public analytics overrides:
+
+- `PUBLIC_GA_MEASUREMENT_ID`
+- `PUBLIC_META_PIXEL_ID`
+
+See `.env.example` for the variable names only. Populate local values from the correct We Rise Above Shopify environment. Never commit secrets.
+
+## CI and production deployment
+
+GitHub Actions runs dependency installation, Hydrogen build, lint, and typecheck. The Oxygen production workflow is manual-only, requires the `main` branch, and requires an explicit `confirm_production=yes` input. A merge or green CI run is not itself a production deployment.
+
+Production deployment remains an owner-approved action.
