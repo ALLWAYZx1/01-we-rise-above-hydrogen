@@ -1,4 +1,10 @@
-export const WRA_SITE_URL = 'https://weriseabove.life';
+// Shopify's primary domain is www: the apex 301-redirects to www
+// (x-redirect-reason: primary_domain_redirection), and sitemap.xml /
+// robots.txt already list www URLs. Canonical/og/JSON-LD must use www
+// too — pointing them at the apex made every canonical a redirect back
+// to www, which Google Search Console reports as "Redirect error"
+// (2026-12-23). Keep this in sync with the Shopify primary domain.
+export const WRA_SITE_URL = 'https://www.weriseabove.life';
 
 /**
  * Canonical link descriptor for React Router `meta` exports.

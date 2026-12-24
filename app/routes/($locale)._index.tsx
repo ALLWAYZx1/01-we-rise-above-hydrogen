@@ -48,7 +48,7 @@ export const meta: Route.MetaFunction = () => {
     {property: 'og:type', content: 'website'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
-    {property: 'og:url', content: 'https://weriseabove.life/'},
+    {property: 'og:url', content: 'https://www.weriseabove.life/'},
     {property: 'og:image', content: OG_IMAGE},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
