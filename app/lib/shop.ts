@@ -4,17 +4,14 @@ import {defineShopifyI18n} from '@shopify/hydrogen';
 // pattern); the default domain below is WRA's real store.
 //
 // Mode is auto-detected per request (see `shouldUseMockShop` below):
-//   • Real store — used automatically whenever a PRIVATE Storefront API token
-//     is present. On Oxygen, a linked storefront injects
-//     PRIVATE_STOREFRONT_API_TOKEN, PUBLIC_STORE_DOMAIN, and
-//     PUBLIC_STOREFRONT_ID; for local real-store dev set them in `.env`.
-//     PUBLIC_STOREFRONT_ID is optional; without it, Shopify analytics stay off.
-//   • mock.shop — the tokenless fallback used when no token is present (so a
-//     fresh deploy always renders), forced explicitly by MOCK_SHOP=1, and
-//     implied by a mock.shop host in PUBLIC_STORE_DOMAIN. mock.shop is many
-//     stores, each on its own host (directory: https://mock.shop/llms.txt);
-//     PUBLIC_STORE_DOMAIN picks one (e.g. pets.mock.shop), otherwise the
-//     default store at mock.shop.
+//   • Real store — the normal request mode. It requires a PRIVATE Storefront
+//     API token and uses PUBLIC_STORE_DOMAIN (or the WRA default below).
+//     Oxygen supplies linked-storefront bindings; for local real-store dev,
+//     set them in `.env`. PUBLIC_STOREFRONT_ID is optional.
+//   • mock.shop — selected by MOCK_SHOP=1. The standalone Node adapter sets
+//     that flag when real-store credentials are absent; Oxygen does not
+//     silently switch production traffic to demo products. mock.shop is many
+//     stores, each on its own host (directory: https://mock.shop/llms.txt).
 //
 // `storeDomain` below is the default used only when PUBLIC_STORE_DOMAIN is
 // unset. It is WRA's myshopify domain. (mock.shop is a different data source.)
@@ -33,9 +30,9 @@ export const i18n = defineShopifyI18n({
   defaultLocale: {country: 'US', language: 'EN'},
 });
 
-// Mock mode is opt-in only. Missing production credentials must fail closed
-// through getPrivateStorefrontToken rather than silently serving demo products.
-// Set MOCK_SHOP=1 deliberately for local/demo work.
+// Hydrogen request mode is explicit: MOCK_SHOP=1 selects mock.shop. The
+// standalone Node adapter may set that flag for an unconfigured local/demo
+// process; Oxygen production must have real credentials and fails closed.
 export function shouldUseMockShop(
   env: Pick<Env, 'MOCK_SHOP' | 'PRIVATE_STOREFRONT_API_TOKEN' | 'PUBLIC_STORE_DOMAIN'>,
 ): boolean {
