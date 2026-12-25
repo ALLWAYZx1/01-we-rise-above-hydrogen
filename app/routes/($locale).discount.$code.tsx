@@ -1,6 +1,7 @@
 import {redirect} from 'react-router';
 import type {Route} from './+types/($locale).discount.$code';
 import {legacyContext} from '~/lib/context';
+import {safeInternalRedirectPath} from '~/lib/safe-internal-redirect';
 
 /**
  * Automatically applies a discount found on the url
@@ -19,18 +20,17 @@ export async function loader({request, context, params}: Route.LoaderArgs) {
 
   const url = new URL(request.url);
   const searchParams = new URLSearchParams(url.search);
-  let redirectParam =
-    searchParams.get('redirect') || searchParams.get('return_to') || '/';
-
-  if (redirectParam.includes('//')) {
-    // Avoid redirecting to external URLs to prevent phishing attacks
-    redirectParam = '/';
-  }
+  const redirectParam = safeInternalRedirectPath(
+    searchParams.get('redirect') || searchParams.get('return_to'),
+    url.origin,
+  );
 
   searchParams.delete('redirect');
   searchParams.delete('return_to');
 
-  const redirectUrl = `${redirectParam}?${searchParams}`;
+  const target = new URL(redirectParam, url.origin);
+  for (const [key, value] of searchParams) target.searchParams.append(key, value);
+  const redirectUrl = `${target.pathname}${target.search}${target.hash}`;
 
   if (!code) {
     return redirect(redirectUrl);
