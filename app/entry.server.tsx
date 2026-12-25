@@ -80,6 +80,19 @@ export default async function handleRequest(
   responseHeaders.set('Content-Type', 'text/html');
   csp.applyResponseHeaders(responseHeaders);
 
+  // Shop channel killed 2026-12-24 (ALLWAYZ order): Hydrogen's CSP
+  // defaults inject shop.app/shop.com into frame-src/connect-src via
+  // the shop config, and custom directive arrays extend rather than
+  // replace those defaults, so strip the two Shop hosts from the
+  // emitted header. Shopify checkout domains are untouched.
+  const cspHeader = responseHeaders.get('Content-Security-Policy');
+  if (cspHeader) {
+    responseHeaders.set(
+      'Content-Security-Policy',
+      cspHeader.replace(/\shttps:\/\/shop\.(?:app|com)\b/g, ''),
+    );
+  }
+
   return new Response(body, {
     headers: responseHeaders,
     status: responseStatusCode,
