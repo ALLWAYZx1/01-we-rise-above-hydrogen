@@ -8,7 +8,7 @@ test('blocks external redirect forms, including single-slash scheme bypasses', (
   for (const value of [
     '//evil.example/path',
     'https://evil.example/path',
-    'https:/evil.example/path',
+    'http:/evil.example/path',
     '\\\\evil.example/path',
     'javascript:alert(1)',
   ]) {
