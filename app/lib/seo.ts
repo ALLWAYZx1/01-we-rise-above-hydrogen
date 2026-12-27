@@ -15,9 +15,13 @@ export const WRA_SITE_URL = 'https://www.weriseabove.life';
  * passing a clean path.
  */
 export function canonicalLink(path: string) {
+  // Homepage canonical is the bare origin (no trailing slash); other
+  // paths keep their segment, also without a trailing slash.
+  const suffix =
+    path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
   const clean = path.startsWith('http')
-    ? path
-    : `${WRA_SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+    ? path.replace(/\/+$/, '')
+    : `${WRA_SITE_URL}${suffix.replace(/\/+$/, '')}`;
   return {tagName: 'link', rel: 'canonical', href: clean} as const;
 }
 
