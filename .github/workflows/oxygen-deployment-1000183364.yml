@@ -1,7 +1,11 @@
 name: Storefront 1000183364
 
-# Production deploys are manual-only. Never publish to Oxygen on an arbitrary push.
+# Production deploys happen only after a PR is merged into main, or after an
+# owner-confirmed manual dispatch. Direct pushes to main do not deploy.
 on:
+  pull_request:
+    types: [closed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       confirm_production:
@@ -19,14 +23,19 @@ permissions:
 
 jobs:
   deploy:
-    # Only allow a confirmed manual run from main. Selecting another branch or
-    # leaving confirmation at "no" cannot publish to Oxygen.
-    if: github.ref == 'refs/heads/main' && inputs.confirm_production == 'yes'
+    # A merged PR to main is the owner's merge tap. The manual fallback still
+    # requires main plus explicit confirmation. Unmerged PRs and direct pushes
+    # cannot publish to Oxygen.
+    if: |
+      (github.event_name == 'pull_request' && github.event.pull_request.merged == true) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production == 'yes')
     name: Deploy to Oxygen
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
 
       - name: Setup node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
