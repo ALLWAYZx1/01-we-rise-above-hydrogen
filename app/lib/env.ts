@@ -20,6 +20,13 @@ export type Env = {
   PRINTFUL_API_TOKEN?: string;
   PRINTFUL_STORE_ID?: string;
   PUBLIC_DIRECT_BASE_URL?: string;
+  // Datadog Browser RUM (optional, inert until both public values set).
+  // Application ID + client token are browser-public by design.
+  PUBLIC_DD_RUM_APPLICATION_ID?: string;
+  PUBLIC_DD_RUM_CLIENT_TOKEN?: string;
+  PUBLIC_DD_SITE?: string;
+  PUBLIC_DD_SERVICE?: string;
+  PUBLIC_DD_ENV?: string;
 };
 
 export const envContext = createContext<Env>();
