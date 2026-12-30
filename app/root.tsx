@@ -31,6 +31,7 @@ import {
   createRequestCustomerAccount,
   customerAccountContext,
 } from '~/lib/customer-account';
+import {DatadogRumScripts, getDatadogRumConfig} from '~/lib/datadog';
 import {envContext} from '~/lib/env';
 import {cacheContext, waitUntilContext} from '~/lib/worker-context';
 import {createRequestStorefrontClient, storefrontClientContext} from '~/lib/storefront';
@@ -245,6 +246,7 @@ function loadDeferredData({context}: Route.LoaderArgs) {
     // Phase 4 analytics wiring: env overrides win, an explicitly empty
     // env value disables the tag, otherwise the store's public tag IDs
     // (~/lib/analytics) apply.
+    datadog: getDatadogRumConfig(legacy.env),
     analytics: {
       gaId: legacy.env.PUBLIC_GA_MEASUREMENT_ID ?? DEFAULT_GA_MEASUREMENT_ID,
       metaPixelId: legacy.env.PUBLIC_META_PIXEL_ID ?? DEFAULT_META_PIXEL_ID,
@@ -277,6 +279,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         {/* Phase 4 analytics: GA + Meta vendor tags (IDs resolved by the
             root loader, env-gated). The event bus itself is provided by
             Analytics.Provider in the App component below. */}
+        <DatadogRumScripts config={rootData?.datadog} nonce={nonce} />
         <AnalyticsScripts
           gaId={rootData?.analytics?.gaId}
           metaPixelId={rootData?.analytics?.metaPixelId}

@@ -4,6 +4,7 @@ import {renderToReadableStream} from 'react-dom/server';
 import {ServerRouter, type EntryContext, type RouterContextProvider} from 'react-router';
 
 import {NonceProvider} from '~/lib/csp';
+import {datadogCspHosts, getDatadogRumConfig} from '~/lib/datadog';
 import {envContext} from '~/lib/env';
 import {getMockShopDomain, getStoreDomain, shouldUseMockShop} from '~/lib/shop';
 
@@ -22,6 +23,7 @@ export default async function handleRequest(
   // below are the ones this template has always shipped: preserve 'self',
   // data:, blob:, and https://cdn.shopify.com in imgSrc. Add third-party hosts
   // only when the matching integration is enabled.
+  const datadogHosts = datadogCspHosts(getDatadogRumConfig(env));
   const csp = createContentSecurityPolicy({
     shop: {
       storeDomain: shouldUseMockShop(env) ? getMockShopDomain(env) : getStoreDomain(env),
@@ -36,6 +38,7 @@ export default async function handleRequest(
         'https://cdn.shopify.com',
         'https://www.googletagmanager.com',
         'https://connect.facebook.net',
+        ...datadogHosts.scriptSrc,
       ],
       imgSrc: [
         "'self'",
@@ -55,6 +58,7 @@ export default async function handleRequest(
         // (connect-src), so gateway-routed events never left the page.
         'https://mpc2-prod-29-is5qn1632q-uc.a.run.app',
         'https://01-a08c039bf534f3994cafce6dc91b4.ecs.us-west-2.on.aws',
+        ...datadogHosts.connectSrc,
       ],
     },
   });
